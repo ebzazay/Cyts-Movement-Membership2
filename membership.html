@@ -1,0 +1,171 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#064f37">
+    <meta name="description" content="Join CYT Movement. Complete the online membership application.">
+    <title>Membership Application | CYT Movement</title>
+    <link rel="icon" href="assets/cyt-movement-logo.png" type="image/png">
+    <link rel="stylesheet" href="styles.css">
+    <script src="supabase-config.js"></script>
+    <script src="app.js" defer></script>
+  </head>
+  <body>
+    <header class="site-header">
+      <a class="brand" href="index.html" aria-label="CYT Movement home">
+        <img src="assets/cyt-movement-logo.png" alt="CYT Movement - Educate, Empower, Elevate">
+      </a>
+      <span class="header-note">Membership application</span>
+    </header>
+
+    <main id="main">
+      <section class="intro" aria-labelledby="page-title">
+        <p class="eyebrow">Educate <span aria-hidden="true">·</span> Empower <span aria-hidden="true">·</span> Elevate</p>
+        <h1 id="page-title">Become a member</h1>
+        <p>Join CYT Movement and be part of building a brighter future together. Complete the form below to apply for membership.</p>
+      </section>
+
+      <section class="form-card" aria-labelledby="form-heading">
+        <div class="form-heading">
+          <div>
+            <p class="step-label">ONLINE REGISTRATION</p>
+            <h2 id="form-heading">Your membership application</h2>
+          </div>
+          <span class="required-note"><span aria-hidden="true">*</span> Required</span>
+        </div>
+
+        <div id="form-status" class="form-status" role="status" aria-live="polite" tabindex="-1" hidden></div>
+
+        <form id="membership-form" autocomplete="off">
+          <fieldset>
+            <legend>About you</legend>
+            <div class="field-grid">
+              <div class="field field-wide">
+                <label for="full-name">Full name <span aria-hidden="true">*</span></label>
+                <input id="full-name" name="full_name" type="text" autocomplete="off" maxlength="120" required>
+              </div>
+              <div class="field">
+                <label for="email">Email address <span aria-hidden="true">*</span></label>
+                <input id="email" name="email" type="email" autocomplete="off" maxlength="254" required>
+              </div>
+              <div class="field">
+                <label for="phone">Phone number <span aria-hidden="true">*</span></label>
+                <input id="phone" name="phone" type="tel" autocomplete="off" maxlength="40" required>
+              </div>
+              <div class="field">
+                <label for="county">County <span aria-hidden="true">*</span></label>
+                <select id="county" name="county" autocomplete="off" required>
+                  <option value="" selected disabled>Select a county</option>
+                  <option>Bomi</option><option>Bong</option><option>Gbarpolu</option>
+                  <option>Grand Bassa</option><option>Grand Cape Mount</option><option>Grand Gedeh</option>
+                  <option>Grand Kru</option><option>Lofa</option><option>Margibi</option><option>Maryland</option>
+                  <option>Montserrado</option><option>Nimba</option><option>River Cess</option><option>River Gee</option><option>Sinoe</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="address">Town, community, or address <span aria-hidden="true">*</span></label>
+                <input id="address" name="address" type="text" autocomplete="off" maxlength="200" required>
+              </div>
+              <div class="field">
+                <label for="education-level">Highest level of education <span aria-hidden="true">*</span></label>
+                <select id="education-level" name="education_level" required>
+                  <option value="" selected disabled>Select a level</option>
+                  <option>Primary</option><option>Junior high school</option><option>Senior high school</option>
+                  <option>Vocational or technical</option><option>Associate degree</option><option>Bachelor's degree</option>
+                  <option>Master's degree</option><option>Doctorate</option><option>Other</option><option>Prefer not to say</option>
+                </select>
+              </div>
+            </div>
+          </fieldset>
+
+          <fieldset>
+            <legend>Membership</legend>
+            <div class="field-grid">
+              <div class="field field-wide">
+                <label for="membership-type">Membership type <span aria-hidden="true">*</span></label>
+                <select id="membership-type" name="membership_type" required>
+                  <option value="" selected disabled>Select a membership type</option>
+                  <option>Student member</option><option>Volunteer member</option>
+                  <option>Working professional</option><option>Supporter or partner</option>
+                </select>
+              </div>
+              <div class="field-grid field-wide">
+                <fieldset class="participation-group field-wide">
+                  <legend>Where would you like to take part? <span aria-hidden="true">*</span></legend>
+                  <p id="participation-hint" class="field-hint">Choose all the areas that interest you. Select at least one.</p>
+                  <div class="checkbox-grid" role="group" aria-describedby="participation-hint">
+                    <label class="choice"><input type="checkbox" name="participation_areas" value="Youth"><span>Youth</span></label>
+                    <label class="choice"><input type="checkbox" name="participation_areas" value="School and work"><span>School and work</span></label>
+                    <label class="choice"><input type="checkbox" name="participation_areas" value="Education and literacy"><span>Education and literacy</span></label>
+                    <label class="choice"><input type="checkbox" name="participation_areas" value="Empowerment"><span>Empowerment</span></label>
+                    <label class="choice"><input type="checkbox" name="participation_areas" value="Mentorship"><span>Mentorship</span></label>
+                    <label class="choice"><input type="checkbox" name="participation_areas" value="Skills training"><span>Skills training</span></label>
+                    <label class="choice"><input type="checkbox" name="participation_areas" value="Community outreach"><span>Community outreach</span></label>
+                    <label class="choice"><input type="checkbox" name="participation_areas" value="Events and fundraising"><span>Events and fundraising</span></label>
+                    <label class="choice"><input type="checkbox" name="participation_areas" value="Media and advocacy"><span>Media and advocacy</span></label>
+                  </div>
+                </fieldset>
+              </div>
+              <div class="field field-wide">
+                <label for="photo">A clear photo of your face <span aria-hidden="true">*</span></label>
+                <div class="upload-panel">
+                  <input id="photo" name="photo" type="file" accept="image/jpeg,image/png,image/webp" aria-describedby="photo-hint photo-error" required>
+                  <span id="photo-hint" class="field-hint">JPG, PNG, or WebP, at least 240 x 240 pixels and up to 5 MB. Stored privately.</span>
+                  <span id="photo-error" class="field-hint photo-error" role="alert" hidden></span>
+                  <div id="photo-preview-wrap" class="photo-preview-wrap" hidden>
+                    <img id="photo-preview" class="photo-preview" alt="Preview of your selected profile photo">
+                    <div class="photo-preview-info">
+                      <span id="photo-name"></span>
+                      <button id="remove-photo" class="text-button" type="button">Remove photo</button>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </fieldset>
+
+          <fieldset>
+            <legend>About your interests <span class="optional-note">(optional)</span></legend>
+            <div class="field-grid">
+              <div class="field field-wide">
+                <label for="occupation">Occupation, school, or area of study</label>
+                <input id="occupation" name="occupation" type="text" maxlength="120">
+              </div>
+              <div class="field field-wide">
+                <label for="motivation">Why would you like to join?</label>
+                <textarea id="motivation" name="motivation" rows="4" maxlength="1000" placeholder="Tell us a little about your interest in CYT Movement (optional)"></textarea>
+                <span class="field-hint">Up to 1,000 characters.</span>
+              </div>
+            </div>
+          </fieldset>
+
+          <div class="privacy-box">
+            <p class="privacy-title">Your information matters</p>
+            <p>We will use your information and face photo to process and follow up on your application. Your photo is stored privately in the membership system.</p>
+            <label class="consent-label" for="privacy-consent">
+              <input id="privacy-consent" name="privacy_consent" type="checkbox" required>
+              <span>I agree to have the information above used to process my membership application. <span aria-hidden="true">*</span></span>
+            </label>
+          </div>
+
+          <div class="submit-row">
+            <p>Fields marked <span aria-hidden="true">*</span> are required.</p>
+            <button id="submit-button" type="submit">
+              <span class="button-label">Submit application</span>
+              <span class="button-arrow" aria-hidden="true">&rarr;</span>
+            </button>
+          </div>
+        </form>
+
+        <footer class="form-footer">
+          <a href="index.html">Home</a>
+          <a href="official.html">Executive membership application</a>
+          <a href="member-portal.html">Member sign in</a>
+          <a href="admin.html">Administrator sign in</a>
+        </footer>
+      </section>
+      <p class="page-note">Have questions? Contact CYT Movement before submitting your application.</p>
+    </main>
+  </body>
+</html>

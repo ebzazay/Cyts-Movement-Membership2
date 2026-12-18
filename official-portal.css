@@ -1,0 +1,90 @@
+.official-portal-page {
+  --green: #075337;
+  --green-dark: #063e2e;
+  --green-soft: #edf5f0;
+  --pink: #161b18;
+  --line: #d9e3dc;
+  --canvas: #fff;
+  background: #fff;
+  color: #141a16;
+}
+
+.official-portal-page .portal-header {
+  border-bottom-color: #d9e3dc;
+}
+
+.official-portal-page .eyebrow,
+.official-portal-page .step-label {
+  color: var(--green);
+}
+
+.official-portal-page .portal-primary-button {
+  background: var(--green);
+}
+
+.official-portal-page .portal-primary-button:hover:not(:disabled) {
+  background: var(--green-dark);
+}
+
+.official-portal-page .portal-button:focus-visible,
+.official-portal-page .portal-text-button:focus-visible {
+  outline-color: rgb(7 83 55 / 32%);
+}
+
+.official-portal-page .portal-summary,
+.official-portal-page .portal-panel,
+.official-portal-page .portal-photo-row,
+.official-portal-page .membership-card {
+  border-color: #d9e3dc;
+  box-shadow: none;
+}
+
+.official-portal-page .membership-card {
+  border-top: 5px solid var(--green);
+  background: linear-gradient(130deg, #fff 0 62%, #edf5f0 62% 100%);
+}
+
+.official-portal-page .membership-card-header strong,
+.official-portal-page .membership-card-main h4,
+.official-portal-page .membership-card-footer strong {
+  color: #141a16;
+}
+
+.official-portal-page .membership-card .card-label {
+  color: var(--green);
+}
+
+.official-portal-page .portal-summary-grid dd,
+.official-portal-page .official-details-grid dd {
+  color: #141a16;
+}
+
+.official-details-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px 18px;
+  margin: 0 0 20px;
+  padding: 14px 0 18px;
+  border-bottom: 1px solid var(--line);
+}
+
+.official-portal-page .portal-text-button,
+.official-portal-page .portal-footer a {
+  color: var(--green-dark);
+}
+
+.official-portal-page .portal-footer span {
+  color: #141a16;
+}
+
+@media (max-width: 680px) {
+  .official-details-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 480px) {
+  .official-details-grid {
+    grid-template-columns: 1fr;
+  }
+}

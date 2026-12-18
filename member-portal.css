@@ -1,0 +1,408 @@
+.member-portal-page {
+  --green: #075337;
+  --green-dark: #063e2e;
+  --green-soft: #edf5f0;
+  --pink: #c41667;
+  --line: #ead8e1;
+  --canvas: #fff8fb;
+  background:
+    radial-gradient(ellipse at 50% 250px, #f8e6ee 0, transparent 480px),
+    var(--canvas);
+}
+
+.portal-main {
+  width: min(920px, calc(100% - 40px));
+  padding-top: 40px;
+}
+
+.portal-header {
+  border-bottom-color: rgb(196 22 103 / 18%);
+}
+
+.portal-card {
+  padding: 28px 32px;
+}
+
+.portal-section-heading,
+.portal-topline {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 20px;
+}
+
+.portal-section-heading h2,
+.portal-section-heading h3,
+.portal-topline h2 {
+  margin-top: 6px;
+  color: var(--green-dark);
+}
+
+.portal-content {
+  display: grid;
+  gap: 18px;
+}
+
+.portal-topline {
+  align-items: center;
+  padding: 0 2px 6px;
+}
+
+.portal-topline h2 {
+  font-size: 23px;
+}
+
+.portal-muted,
+.admin-help {
+  color: var(--muted);
+}
+
+.portal-muted {
+  margin: 5px 0 0;
+  font-size: 13px;
+}
+
+.portal-summary,
+.portal-panel {
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: #fff;
+}
+
+.portal-summary {
+  padding: 16px 18px;
+}
+
+.portal-summary-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 16px;
+  margin: 0;
+}
+
+.portal-summary-grid dt,
+.official-details-grid dt {
+  color: var(--muted);
+  font-size: 11px;
+}
+
+.portal-summary-grid dd,
+.official-details-grid dd {
+  margin: 5px 0 0;
+  color: var(--ink);
+  font-size: 13px;
+  font-weight: 700;
+  overflow-wrap: anywhere;
+}
+
+.portal-photo-row {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  padding: 14px 18px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: #fff;
+}
+
+.portal-photo {
+  width: 76px;
+  height: 76px;
+  flex: 0 0 auto;
+  border: 1px solid var(--line);
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+.portal-photo-status {
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.member-card-section {
+  display: grid;
+  gap: 12px;
+}
+
+.card-section-heading {
+  align-items: center;
+}
+
+.membership-card {
+  display: flex;
+  width: min(100%, 560px);
+  aspect-ratio: 1.586 / 1;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: clamp(14px, 3vw, 22px);
+  overflow: hidden;
+  border: 1px solid #e6d5de;
+  border-top: 5px solid var(--pink);
+  border-radius: 9px;
+  background: linear-gradient(130deg, #fff 0 62%, #f7eef2 62% 100%);
+  box-shadow: 0 8px 26px rgb(22 54 38 / 8%);
+  color: var(--ink);
+  print-color-adjust: exact;
+  -webkit-print-color-adjust: exact;
+}
+
+.membership-card-header {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.membership-card-header img {
+  width: 58px;
+  height: 34px;
+  object-fit: contain;
+}
+
+.membership-card-header div,
+.membership-card-footer div {
+  display: grid;
+  gap: 3px;
+}
+
+.membership-card-header span,
+.membership-card-footer span,
+.card-label {
+  color: var(--muted);
+  font-size: 8px;
+  font-weight: 700;
+}
+
+.membership-card-header strong {
+  color: var(--green-dark);
+  font-size: 10px;
+}
+
+.membership-card-main {
+  display: flex;
+  min-height: 0;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.card-label {
+  margin: 0 0 4px;
+  color: var(--pink);
+}
+
+.membership-card-main h4 {
+  margin: 0;
+  color: var(--green-dark);
+  font-size: clamp(14px, 3vw, 21px);
+  overflow-wrap: anywhere;
+}
+
+.card-category {
+  margin: 5px 0 0;
+  color: #53645b;
+  font-size: 10px;
+}
+
+.membership-card-photo {
+  width: 68px;
+  height: 80px;
+  flex: 0 0 auto;
+  border: 1px solid #dfe7e2;
+  border-radius: 5px;
+  object-fit: cover;
+}
+
+.membership-card-footer {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  padding-top: 9px;
+  border-top: 1px solid #e1d7dc;
+}
+
+.membership-card-footer strong {
+  color: var(--green-dark);
+  font-size: 11px;
+}
+
+.member-portal-page [hidden] {
+  display: none !important;
+}
+
+.portal-panel {
+  padding: 22px 24px;
+}
+
+.portal-profile-form,
+.portal-password-form,
+.portal-login-form {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+  margin-top: 18px;
+}
+
+.portal-login-form {
+  max-width: 620px;
+}
+
+.portal-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+}
+
+.portal-button {
+  display: inline-flex;
+  min-height: 42px;
+  align-items: center;
+  justify-content: center;
+  padding: 0 16px;
+  border: 1px solid transparent;
+  border-radius: 6px;
+  cursor: pointer;
+  font: inherit;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.portal-button:disabled {
+  cursor: wait;
+  opacity: 0.6;
+}
+
+.portal-button:focus-visible,
+.portal-text-button:focus-visible {
+  outline: 3px solid rgb(196 22 103 / 30%);
+  outline-offset: 3px;
+}
+
+.portal-primary-button {
+  background: var(--pink);
+  color: #fff;
+}
+
+.portal-primary-button:hover:not(:disabled) {
+  background: #a91257;
+}
+
+.portal-secondary-button {
+  border-color: var(--green);
+  background: #fff;
+  color: var(--green-dark);
+}
+
+.portal-secondary-button:hover:not(:disabled) {
+  background: var(--green-soft);
+}
+
+.portal-text-button {
+  padding: 8px 0;
+  border: 0;
+  background: transparent;
+  color: var(--green-dark);
+  cursor: pointer;
+  font: inherit;
+  font-size: 12px;
+  font-weight: 600;
+  text-decoration: underline;
+}
+
+.portal-footer {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 15px 2px 3px;
+  color: var(--muted);
+  font-size: 11px;
+}
+
+.portal-footer a {
+  color: var(--green-dark);
+  text-decoration: none;
+}
+
+.portal-footer a:hover {
+  text-decoration: underline;
+}
+
+.member-portal-page [hidden] {
+  display: none !important;
+}
+
+@media (max-width: 680px) {
+  .portal-main {
+    width: calc(100% - 28px);
+    padding-top: 30px;
+  }
+
+  .portal-card,
+  .portal-panel {
+    padding: 21px 18px;
+  }
+
+  .portal-summary-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 480px) {
+  .portal-profile-form,
+  .portal-password-form,
+  .portal-login-form {
+    grid-template-columns: 1fr;
+  }
+
+  .portal-topline {
+    flex-direction: column;
+  }
+
+  .portal-topline > .portal-button {
+    width: 100%;
+  }
+
+  .card-section-heading {
+    align-items: flex-start;
+  }
+
+  .portal-footer {
+    flex-wrap: wrap;
+  }
+}
+
+@page {
+  size: 85.6mm 54mm landscape;
+  margin: 0;
+}
+
+@media print {
+  body.member-portal-page *,
+  body.official-portal-page * {
+    visibility: hidden !important;
+  }
+
+  body.member-portal-page #membership-card,
+  body.official-portal-page #membership-card {
+    position: fixed;
+    inset: 0;
+    display: flex !important;
+    width: 85.6mm;
+    height: 54mm;
+    max-width: none;
+    aspect-ratio: auto;
+    margin: 0;
+    border-radius: 0;
+    box-shadow: none;
+    visibility: visible !important;
+  }
+
+  body.member-portal-page #membership-card *,
+  body.official-portal-page #membership-card * {
+    visibility: visible !important;
+  }
+
+  .card-print-button {
+    display: none !important;
+  }
+}

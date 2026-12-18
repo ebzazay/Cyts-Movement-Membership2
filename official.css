@@ -1,0 +1,53 @@
+.official-page {
+  --green: #c41667;
+  --green-dark: #77103f;
+  --green-soft: #fff0f6;
+  --pink: #075337;
+  --line: #f0d7e3;
+  --canvas: #fff8fb;
+  background:
+    radial-gradient(ellipse at 50% 280px, #fce7f0 0, transparent 470px),
+    var(--canvas);
+}
+
+.official-page .site-header {
+  border-bottom-color: rgb(196 22 103 / 15%);
+}
+
+.official-page .intro h1 {
+  color: var(--green-dark);
+}
+
+.official-form-card {
+  border-color: #f1dce5;
+  box-shadow: 0 10px 38px rgb(102 19 58 / 7%);
+}
+
+.official-page .participation-group {
+  border-color: var(--line);
+  background: #fffafd;
+}
+
+.official-page .privacy-box {
+  border-color: var(--line);
+  background: #fff7fa;
+}
+
+.official-header-link {
+  color: var(--green-dark);
+}
+
+@media (max-width: 640px) {
+  .official-page .site-header {
+    width: calc(100% - 32px);
+    height: 76px;
+  }
+
+  .official-page .brand img {
+    width: 136px;
+  }
+
+  .official-page .header-note {
+    font-size: 11px;
+  }
+}

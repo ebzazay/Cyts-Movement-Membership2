@@ -1,0 +1,217 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#064f37">
+    <meta name="robots" content="noindex, nofollow">
+    <meta name="description" content="Restricted CYT Movement membership administration.">
+    <title>Administrator sign in | CYT Movement</title>
+    <link rel="icon" href="assets/cyt-movement-logo.png" type="image/png">
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="admin.css">
+    <script src="supabase-config.js"></script>
+    <script src="admin.js" defer></script>
+  </head>
+  <body>
+    <header class="site-header">
+      <a class="brand" href="index.html" aria-label="Return to CYT Movement home">
+        <img src="assets/cyt-movement-logo.png" alt="CYT Movement — Educate, Empower, Elevate">
+      </a>
+      <a class="header-note admin-back-link" href="membership.html">Back to membership form</a>
+    </header>
+
+    <main class="admin-main">
+      <section class="intro" aria-labelledby="admin-title">
+        <p class="eyebrow">CYT MOVEMENT · RESTRICTED ACCESS</p>
+        <h1 id="admin-title">Membership administration</h1>
+        <p>Only administrators explicitly authorized by CYT Movement can see membership applications and private profile photos.</p>
+      </section>
+
+      <div id="admin-status" class="form-status admin-status" role="status" aria-live="polite" tabindex="-1" hidden></div>
+
+      <section id="login-section" class="form-card admin-card" aria-labelledby="login-title">
+        <p class="step-label">ADMINISTRATOR PORTAL</p>
+        <h2 id="login-title">Sign in to review applications</h2>
+        <p class="admin-help">This is not a member account. Access is available only to administrator accounts that CYT Movement has authorized.</p>
+
+        <form id="login-form" class="admin-login-form">
+          <div class="field">
+            <label for="admin-email">Administrator email</label>
+            <input id="admin-email" name="email" type="email" autocomplete="username" maxlength="254" required>
+          </div>
+          <div class="field">
+            <label for="admin-password">Password</label>
+            <input id="admin-password" name="password" type="password" autocomplete="current-password" required>
+          </div>
+          <button id="login-button" class="admin-button admin-primary-button" type="submit">Sign in</button>
+        </form>
+
+        <p class="security-note">Your sign-in is checked against CYT Movement’s administrator list. Applications are protected by database access rules, not just this page.</p>
+      </section>
+
+      <section id="dashboard-section" class="dashboard-section" aria-labelledby="dashboard-title" hidden>
+        <div class="dashboard-heading">
+          <div>
+            <p class="step-label">PRIVATE ADMINISTRATOR DASHBOARD</p>
+            <h2 id="dashboard-title">Membership applications</h2>
+            <p id="signed-in-email" class="admin-help"></p>
+          </div>
+          <div class="dashboard-actions">
+            <button id="enable-admin-notifications" class="admin-button admin-secondary-button" type="button">Enable desktop alerts</button>
+            <button id="refresh-button" class="admin-button admin-secondary-button" type="button">Refresh</button>
+            <button id="signout-button" class="admin-button admin-secondary-button" type="button">Sign out</button>
+          </div>
+        </div>
+
+        <div class="summary-row">
+          <div class="summary-card">
+            <span class="summary-label">Applications</span>
+            <span id="application-count" class="summary-value">0</span>
+          </div>
+          <div class="summary-card">
+            <span class="summary-label">Pending review</span>
+            <span id="pending-count" class="summary-value">0</span>
+          </div>
+          <div class="summary-card">
+            <span class="summary-label">New since opened</span>
+            <span id="new-application-count" class="summary-value">0</span>
+          </div>
+        </div>
+
+        <section class="form-card reports-card" aria-labelledby="reports-title">
+          <div class="reports-heading">
+            <div>
+              <p class="step-label">ADMIN REPORTS</p>
+              <h3 id="reports-title">Membership reports</h3>
+            </div>
+            <p class="admin-help">Reports use the private register available to authorized administrators.</p>
+          </div>
+          <div class="report-controls">
+            <div class="field">
+              <label for="report-type">Report</label>
+              <select id="report-type">
+                <option value="register">Complete membership register</option>
+                <option value="approved">Approved member report</option>
+                <option value="pending">Pending application report</option>
+                <option value="rejected">Rejected application report</option>
+                <option value="category">Membership category report</option>
+                <option value="monthly">Monthly registration report</option>
+                <option value="annual">Annual membership report</option>
+                <option value="suspended">Suspended membership report</option>
+              </select>
+            </div>
+            <div id="report-month-field" class="field" hidden>
+              <label for="report-month">Registration month</label>
+              <input id="report-month" type="month">
+            </div>
+            <div id="report-year-field" class="field" hidden>
+              <label for="report-year">Membership year</label>
+              <input id="report-year" type="number" min="2000" max="2100" step="1" inputmode="numeric">
+            </div>
+            <button id="generate-report" class="admin-button admin-primary-button" type="button" disabled>Generate report</button>
+          </div>
+          <section id="report-results" class="report-results" aria-live="polite" hidden>
+            <div class="report-result-heading">
+              <div>
+                <h4 id="report-result-title"></h4>
+                <p id="report-summary" class="results-summary"></p>
+              </div>
+              <div class="report-actions">
+                <button id="report-pdf-button" class="admin-button admin-secondary-button" type="button">Print / Save PDF</button>
+                <button id="report-excel-button" class="admin-button admin-secondary-button" type="button">Export Excel</button>
+              </div>
+            </div>
+            <div class="table-scroll">
+              <table class="application-table report-table">
+                <thead id="report-table-head"></thead>
+                <tbody id="report-table-body"></tbody>
+              </table>
+            </div>
+          </section>
+        </section>
+
+        <section class="form-card application-card" aria-label="Application register">
+          <div class="application-toolbar">
+            <div class="field search-field">
+              <label for="search-applications">Search applications</label>
+              <input id="search-applications" type="search" placeholder="Search name, email, county…">
+            </div>
+            <div class="field status-filter">
+              <label for="status-filter">Application status</label>
+              <select id="status-filter">
+                <option value="all">All applications</option>
+                <option value="pending">Pending</option>
+                <option value="approved">Approved</option>
+                <option value="rejected">Rejected</option>
+                <option value="suspended">Suspended</option>
+              </select>
+            </div>
+            <button id="export-button" class="admin-button admin-primary-button export-button" type="button" disabled>Export CSV</button>
+          </div>
+
+          <p id="results-summary" class="results-summary" aria-live="polite"></p>
+          <div class="table-scroll">
+            <table class="application-table">
+              <thead>
+                <tr>
+                  <th scope="col">Member</th>
+                  <th scope="col">Member ID</th>
+                  <th scope="col">Membership type</th>
+                  <th scope="col">County</th>
+                  <th scope="col">Submitted</th>
+                  <th scope="col">Status</th>
+                  <th scope="col"><span class="visually-hidden">Application details</span></th>
+                </tr>
+              </thead>
+              <tbody id="applications-body"></tbody>
+            </table>
+          </div>
+          <p id="empty-state" class="empty-state" hidden>No applications match this search.</p>
+          <p class="dashboard-privacy-note">This administrator view is private. CSV exports include application contact details and should only be saved or shared securely.</p>
+        </section>
+      </section>
+
+      <footer class="form-footer admin-footer">
+        <a href="membership.html">Return to membership form</a>
+        <span>CYT Movement · Administrator access only</span>
+      </footer>
+    </main>
+
+    <dialog id="application-dialog" class="application-dialog" aria-labelledby="dialog-title">
+      <div class="dialog-heading">
+        <div>
+          <p class="step-label">PRIVATE APPLICATION</p>
+          <h2 id="dialog-title">Member details</h2>
+        </div>
+        <button id="close-dialog" class="dialog-close" type="button" aria-label="Close application details">×</button>
+      </div>
+      <div id="application-details" class="application-details"></div>
+      <section id="portal-account-section" class="portal-account-section" aria-labelledby="portal-account-title" hidden>
+        <h3 id="portal-account-title">Member portal access</h3>
+        <p class="admin-help">Invite the applicant's matching email in Supabase Authentication, then enter that user's Auth ID. The system assigns the member or official portal from the approved application.</p>
+        <p id="portal-account-summary" class="portal-account-summary" aria-live="polite"></p>
+        <div class="portal-account-controls">
+          <div class="field">
+            <label for="portal-user-id">Supabase Auth user ID</label>
+            <input id="portal-user-id" type="text" inputmode="text" autocomplete="off" placeholder="UUID from the invited Auth user">
+          </div>
+          <button id="link-portal-account" class="admin-button admin-primary-button" type="button">Link portal account</button>
+          <button id="unlink-portal-account" class="admin-button reject-button" type="button" hidden>Remove access</button>
+        </div>
+      </section>
+      <section class="member-photo-section" aria-labelledby="member-photo-title">
+        <h3 id="member-photo-title">Private profile photo</h3>
+        <p id="photo-status" class="admin-help">Photo files are only available to authorized administrators.</p>
+        <img id="member-photo" class="member-photo" alt="Private profile photo submitted with the membership application" hidden>
+      </section>
+      <div class="dialog-actions">
+        <button id="approve-application" class="admin-button admin-primary-button" type="button" hidden>Approve and assign ID</button>
+        <button id="reject-application" class="admin-button reject-button" type="button" hidden>Reject application</button>
+        <button id="suspend-membership" class="admin-button reject-button" type="button" hidden>Suspend membership</button>
+        <button id="restore-membership" class="admin-button admin-primary-button" type="button" hidden>Restore membership</button>
+        <button id="close-dialog-secondary" class="admin-button admin-secondary-button" type="button">Close</button>
+      </div>
+    </dialog>
+  </body>
+</html>

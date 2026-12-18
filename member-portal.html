@@ -1,0 +1,198 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#c41667">
+    <meta name="robots" content="noindex, nofollow">
+    <meta name="description" content="Private CYT Movement member portal.">
+    <title>Member Portal | CYT Movement</title>
+    <link rel="icon" href="assets/cyt-movement-logo.png" type="image/png">
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="member-portal.css">
+    <script src="supabase-config.js"></script>
+    <script src="member-portal.js" defer></script>
+  </head>
+  <body class="member-portal-page" data-portal-role="member">
+    <header class="site-header portal-header">
+      <a class="brand" href="index.html" aria-label="CYT Movement home">
+        <img src="assets/cyt-movement-logo.png" alt="CYT Movement - Educate, Empower, Elevate">
+      </a>
+      <span class="header-note">Member portal</span>
+    </header>
+
+    <main id="main" class="portal-main">
+      <section class="intro" aria-labelledby="page-title">
+        <p class="eyebrow">MEMBER ACCESS</p>
+        <h1 id="page-title">Your membership</h1>
+        <p>Sign in with the email address linked to your approved membership.</p>
+      </section>
+
+      <div id="portal-status" class="form-status" role="status" aria-live="polite" tabindex="-1" hidden></div>
+
+      <section id="portal-login-section" class="form-card portal-card" aria-labelledby="login-title">
+        <div class="portal-section-heading">
+          <div>
+            <p class="step-label">MEMBER SIGN IN</p>
+            <h2 id="login-title">Access your member portal</h2>
+          </div>
+        </div>
+        <form id="portal-login-form" class="portal-login-form">
+          <div class="field">
+            <label for="portal-email">Email address</label>
+            <input id="portal-email" type="email" autocomplete="username" maxlength="254" required>
+          </div>
+          <div class="field">
+            <label for="portal-password">Password</label>
+            <input id="portal-password" type="password" autocomplete="current-password" required>
+          </div>
+          <div class="portal-actions">
+            <button id="portal-login-button" class="portal-button portal-primary-button" type="submit">Sign in</button>
+            <button id="request-password-reset" class="portal-text-button" type="button">Send password reset link</button>
+          </div>
+        </form>
+      </section>
+
+      <section id="recovery-section" class="form-card portal-card" aria-labelledby="recovery-title" hidden>
+        <p class="step-label">ACCOUNT RECOVERY</p>
+        <h2 id="recovery-title">Set a new password</h2>
+        <form id="recovery-password-form" class="portal-password-form">
+          <div class="field">
+            <label for="recovery-new-password">New password</label>
+            <input id="recovery-new-password" type="password" autocomplete="new-password" minlength="10" required>
+          </div>
+          <div class="field">
+            <label for="recovery-confirm-password">Confirm new password</label>
+            <input id="recovery-confirm-password" type="password" autocomplete="new-password" minlength="10" required>
+          </div>
+          <button id="recovery-save-button" class="portal-button portal-primary-button" type="submit">Update password</button>
+        </form>
+      </section>
+
+      <section id="portal-content" class="portal-content" aria-labelledby="member-welcome" hidden>
+        <div class="portal-topline">
+          <div>
+            <p class="step-label">PRIVATE MEMBER PORTAL</p>
+            <h2 id="member-welcome">Welcome, <span id="member-name"></span></h2>
+            <p id="member-email" class="portal-muted"></p>
+          </div>
+          <button id="portal-signout" class="portal-button portal-secondary-button" type="button">Sign out</button>
+        </div>
+
+        <section class="portal-summary" aria-label="Membership summary">
+          <dl id="member-summary" class="portal-summary-grid"></dl>
+        </section>
+        <section class="portal-photo-row" aria-label="Private profile photograph">
+          <img id="member-photo" class="portal-photo" alt="Your private profile photograph" hidden>
+          <p id="member-photo-status" class="portal-photo-status">Your private photo is visible only in your portal.</p>
+        </section>
+        <section id="membership-card-section" class="member-card-section" aria-labelledby="card-title" hidden>
+          <div class="portal-section-heading card-section-heading">
+            <div>
+              <p class="step-label">MEMBERSHIP CARD</p>
+              <h3 id="card-title">Your member card</h3>
+            </div>
+            <button id="print-card" class="portal-button portal-secondary-button card-print-button" type="button">Print card</button>
+          </div>
+          <article id="membership-card" class="membership-card" aria-label="CYT Movement membership card">
+            <header class="membership-card-header">
+              <img src="assets/cyt-movement-logo.png" alt="">
+              <div><span>CYT MOVEMENT</span><strong>MEMBER</strong></div>
+            </header>
+            <div class="membership-card-main">
+              <div>
+                <p class="card-label">MEMBER</p>
+                <h4 id="card-name"></h4>
+                <p id="card-category" class="card-category"></p>
+              </div>
+              <img id="card-photo" class="membership-card-photo" alt="Member portrait" hidden>
+            </div>
+            <footer class="membership-card-footer">
+              <div><span>MEMBER ID</span><strong id="card-id"></strong></div>
+              <div><span>MEMBER SINCE</span><strong id="card-since"></strong></div>
+            </footer>
+          </article>
+        </section>
+
+        <section class="portal-panel" aria-labelledby="profile-title">
+          <div class="portal-section-heading">
+            <div>
+              <p class="step-label">PROFILE</p>
+              <h3 id="profile-title">Contact and address</h3>
+            </div>
+          </div>
+          <form id="profile-form" class="portal-profile-form">
+            <div class="field">
+              <label for="profile-phone">Phone number</label>
+              <input id="profile-phone" name="phone" type="tel" maxlength="40" required>
+            </div>
+            <div class="field">
+              <label for="profile-whatsapp">WhatsApp number</label>
+              <input id="profile-whatsapp" name="whatsapp_number" type="tel" maxlength="40">
+            </div>
+            <div class="field">
+              <label for="profile-county">County</label>
+              <select id="profile-county" name="county" required>
+                <option value="" disabled>Select a county</option>
+                <option>Bomi</option><option>Bong</option><option>Gbarpolu</option>
+                <option>Grand Bassa</option><option>Grand Cape Mount</option><option>Grand Gedeh</option>
+                <option>Grand Kru</option><option>Lofa</option><option>Margibi</option><option>Maryland</option>
+                <option>Montserrado</option><option>Nimba</option><option>River Cess</option><option>River Gee</option><option>Sinoe</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="profile-district">District</label>
+              <input id="profile-district" name="district" type="text" maxlength="120" required>
+            </div>
+            <div class="field">
+              <label for="profile-city-community">City or community</label>
+              <input id="profile-city-community" name="city_community" type="text" maxlength="120" required>
+            </div>
+            <div class="field field-wide">
+              <label for="profile-address">Residential address</label>
+              <input id="profile-address" name="address" type="text" maxlength="200" required>
+            </div>
+            <div class="field">
+              <label for="profile-occupation">Occupation</label>
+              <input id="profile-occupation" name="occupation" type="text" maxlength="120">
+            </div>
+            <div class="field">
+              <label for="profile-school">School or institution</label>
+              <input id="profile-school" name="school_institution" type="text" maxlength="160">
+            </div>
+            <div class="portal-actions field-wide">
+              <button id="save-profile" class="portal-button portal-primary-button" type="submit">Save profile</button>
+            </div>
+          </form>
+        </section>
+
+        <section class="portal-panel" aria-labelledby="password-title">
+          <div class="portal-section-heading">
+            <div>
+              <p class="step-label">ACCOUNT SECURITY</p>
+              <h3 id="password-title">Change password</h3>
+            </div>
+          </div>
+          <form id="password-form" class="portal-password-form">
+            <div class="field">
+              <label for="new-password">New password</label>
+              <input id="new-password" type="password" autocomplete="new-password" minlength="10" required>
+            </div>
+            <div class="field">
+              <label for="confirm-password">Confirm new password</label>
+              <input id="confirm-password" type="password" autocomplete="new-password" minlength="10" required>
+            </div>
+            <div class="portal-actions field-wide">
+              <button id="save-password" class="portal-button portal-secondary-button" type="submit">Update password</button>
+            </div>
+          </form>
+        </section>
+
+        <footer class="portal-footer">
+          <a href="membership.html">Regular membership application</a>
+          <span>CYT Movement</span>
+        </footer>
+      </section>
+    </main>
+  </body>
+</html>
